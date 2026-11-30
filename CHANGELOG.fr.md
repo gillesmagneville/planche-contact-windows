@@ -16,6 +16,40 @@ sur GitHub en sont tirées (voir « Publier une version » dans
 
 ## [Non publié]
 
+## 2026-11-29 — v5.3.1
+
+### Corrigé
+
+- La fenêtre suit la langue de Windows par défaut : le format régional
+  (Paramètres > Heure et langue > Région) d'abord, comme la version Linux et
+  la version précédente pour Windows, puis la langue d'affichage. Un Windows
+  français affiché en anglais ouvrait la fenêtre en anglais.
+- **« Ouvrir dans Planche-Contact » est au premier niveau du menu de
+  Windows 11**, comme dans la version précédente pour Windows : un paquet
+  partiel signé par un certificat créé pour chaque version, enregistré pour
+  l'utilisateur courant ; l'installeur demande une fois les droits
+  d'administrateur pour faire confiance à ce certificat (en cas de refus,
+  l'entrée reste dans « Afficher plus d'options »), et l'Explorateur
+  redémarre une fois à l'installation. L'entrée est gérée par une DLL dans un
+  substitut COM (`dllhost.exe`), jamais dans `explorer.exe`. Sous Windows 10,
+  ou si le paquet ne peut pas être enregistré, l'entrée classique reste
+  (« Afficher plus d'options » sous Windows 11). L'entrée se cache dans
+  « Afficher plus d'options », où Windows la liste aussi, pour n'apparaître
+  qu'une fois. L'installeur ne lance plus aucun script PowerShell.
+- Le thème choisi par défaut pour les planches, le PDF et la galerie est
+  « Système ».
+- Le PDF embarque ses polices (DejaVu, réduites aux caractères utilisés,
+  quelques kilo-octets) : Acrobat disait ne pas pouvoir trouver ni créer
+  DejaVuSans-Bold.
+- L'installeur propose de désinstaller lui-même la version précédente pour
+  Windows (fenêtre GTK), au lieu de seulement demander de le faire.
+- L'onglet Génération a l'agencement de la fenêtre Linux : libellés à gauche
+  des champs, mêmes rangées, et une fenêtre qui s'ouvre à la hauteur de son
+  contenu au lieu de devoir défiler ; contrôles compacts et espacements
+  resserrés, pour tenir sur un écran 1920×1080 à 125 %. Les réglages
+  avancés tiennent sur moins de rangées, et la fenêtre s'agrandit tant
+  qu'ils sont ouverts, pour qu'ils s'affichent sans défiler.
+
 ## 2026-11-27 — v5.3.0
 
 Première version de **Planche-Contact pour Windows**, qui remplace la

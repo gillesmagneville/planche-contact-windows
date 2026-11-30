@@ -31,12 +31,16 @@ pub fn install_dir() -> std::io::Result<PathBuf> {
 /// Writes the selection file in the user's temporary folder and returns its
 /// path. The engine deletes it once read.
 pub fn write_selection_file(paths: &[String]) -> std::io::Result<PathBuf> {
+    // The clock of Windows can give two calls the same time: a counter keeps
+    // the names of one process apart (two tests run at once write two files).
+    static SEQUENCE: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+    let sequence = SEQUENCE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     let stamp = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_nanos())
         .unwrap_or(0);
     let name = format!(
-        "planche-contact-selection-{}-{stamp}.txt",
+        "planche-contact-selection-{}-{stamp}-{sequence}.txt",
         std::process::id()
     );
     let path = std::env::temp_dir().join(name);
@@ -64,10 +68,17 @@ pub struct Launched {
 
 /// Starts the application on `paths`.
 pub fn launch_app(paths: &[String]) -> std::io::Result<Launched> {
+    launch_app_at(&app_path()?, paths)
+}
+
+/// Starts the application `app` on `paths` (the Windows 11 menu entry, a
+/// DLL, finds the application next to itself rather than next to the
+/// process that loaded it).
+pub fn launch_app_at(app: &Path, paths: &[String]) -> std::io::Result<Launched> {
     let list = write_selection_file(paths)?;
     // This program has no console: the application gets none of its (absent)
     // standard streams.
-    let child = std::process::Command::new(app_path()?)
+    let child = std::process::Command::new(app)
         .arg("--paths-from")
         .arg(&list)
         .stdin(std::process::Stdio::null())

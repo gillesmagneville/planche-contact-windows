@@ -15,6 +15,38 @@ GitHub are taken from it (see "Publishing a release" in `CONTRIBUTING.md`).
 
 ## [Unreleased]
 
+## 2026-11-29 — v5.3.1
+
+### Fixed
+
+- The window follows the language of Windows by default: the regional
+  format (Settings > Time & language > Region) is used first, as the Linux
+  version and the earlier version for Windows do, then the display language.
+  A French Windows displayed in English used to open the window in English.
+- **"Open in Planche-Contact" is on the first level of the Windows 11
+  menu**, as in the earlier version for Windows: a sparse package
+  signed by a certificate made for each version, registered for the current
+  user; the installer asks once for administrator rights to trust that
+  certificate (refused, the entry stays under "Show more options"), and File
+  Explorer restarts once at installation. The
+  entry is handled by a DLL in a COM surrogate (`dllhost.exe`), never inside
+  `explorer.exe`. On Windows 10, or where the package cannot be registered,
+  the classic entry stays ("Show more options" on Windows 11). The entry
+  hides itself under "Show more options", where Windows lists it too, so
+  that it shows once. The installer runs no PowerShell script.
+- The theme chosen by default for the sheets, the PDF and the gallery is
+  "System".
+- The PDF embeds its fonts (DejaVu, cut down to the characters used, a few
+  kilobytes): Acrobat said it could not find or create DejaVuSans-Bold.
+- The installer offers to uninstall the earlier version for Windows (GTK
+  window) itself, instead of only asking the user to.
+- The Generation tab has the layout of the Linux window: labels on the left
+  of their fields, the same rows, and a window that opens at the height of
+  its content instead of having to be scrolled; compact controls and
+  tighter spacing, so that it fits a 1920×1080 screen at 125 %. The
+  advanced settings take fewer rows, and the window grows while they are
+  open so that they show without scrolling.
+
 ## 2026-11-27 — v5.3.0
 
 First release of **Planche-Contact for Windows**, which replaces the earlier
